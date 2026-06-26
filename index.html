@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home IoT Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: #0d1117;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        .container {
+            background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.1);
+            border: 1px solid #1f2937;
+        }
+
+        /* ส่วนหัวของแอป */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            color: #00e5ff;
+            font-size: 32px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5), 0 0 20px rgba(0, 229, 255, 0.3);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #8b949e;
+            font-size: 14px;
+        }
+
+        /* กล่องควบคุมแต่ละช่อง */
+        .device-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .device-card {
+            background-color: #1e2330;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #2d3748;
+            transition: all 0.3s ease;
+        }
+
+        .device-card:hover {
+            border-color: #00e5ff;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.1);
+        }
+
+        .device-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+        /* สไตล์ของสวิตช์ Toggle */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #4b5563;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #00e5ff;
+            box-shadow: 0 0 15px #00e5ff;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* ส่วนท้าย ผู้พัฒนาระบบ */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+
+        .dev-title {
+            color: #00e5ff;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .dev-name {
+            color: #8b949e;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1 class="title">SMART HOME</h1>
+            <p class="subtitle">ESP8266 IoT Control Panel</p>
+        </header>
+
+        <div class="device-list">
+            <div class="device-card">
+                <div class="device-info">
+                    <span>💡</span>
+                    <span>ช่องที่ 1 (D1)</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="D1" onchange="toggleDevice('D1', this.checked)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="device-card">
+                <div class="device-info">
+                    <span>🔌</span>
+                    <span>ช่องที่ 2 (D2)</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="D2" onchange="toggleDevice('D2', this.checked)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="device-card">
+                <div class="device-info">
+                    <span>📺</span>
+                    <span>ช่องที่ 3 (D5)</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="D5" onchange="toggleDevice('D5', this.checked)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="device-card">
+                <div class="device-info">
+                    <span>❄️</span>
+                    <span>ช่องที่ 4 (D6)</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="D6" onchange="toggleDevice('D6', this.checked)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <footer>
+            <p class="dev-title">ผู้พัฒนาระบบ</p>
+            <div class="dev-name">
+                <p>นายธันวา สมานมิตร</p>
+                </div>
+        </footer>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+        // 🚨 ขั้นตอนที่ 1: นำค่า Configuration จาก Firebase ของคุณมาใส่ตรงนี้
+        const firebaseConfig = {
+      apiKey: "AIzaSyCJevEGgezhLgZJ2NrU3in8nvFMNhS9QME",
+  authDomain: "thanwa-813d4.firebaseapp.com",
+  databaseURL: "https://thanwa-813d4-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "thanwa-813d4",
+  storageBucket: "thanwa-813d4.firebasestorage.app",
+  messagingSenderId: "677053794591",
+  appId: "1:677053794591:web:ac66de8c09198f611a882a"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // ระบุพาร์ทในฐานข้อมูล (สมมติว่าเก็บไว้ในโฟลเดอร์ชื่อ 'SmartHome')
+        const dbPath = 'SmartHome';
+
+        // ฟังก์ชันสำหรับส่งค่าไปยัง Firebase เมื่อผู้ใช้กดสวิตช์
+        function toggleDevice(device, isChecked) {
+            database.ref(dbPath + '/' + device).set(isChecked)
+                .then(() => {
+                    console.log(device + " ถูกตั้งค่าเป็น " + isChecked);
+                })
+                .catch((error) => {
+                    console.error("เกิดข้อผิดพลาด: ", error);
+                    alert("ไม่สามารถเชื่อมต่อฐานข้อมูลได้");
+                });
+        }
+
+        // ฟังก์ชันสำหรับดึงค่าแบบ Real-time จาก Firebase มาแสดงบนเว็บ
+        function syncDataRealtime() {
+            const devices = ['D1', 'D2', 'D5', 'D6'];
+            
+            devices.forEach(device => {
+                database.ref(dbPath + '/' + device).on('value', (snapshot) => {
+                    const val = snapshot.val();
+                    if (val !== null) {
+                        // อัปเดตสถานะของสวิตช์ให้ตรงกับในฐานข้อมูล
+                        document.getElementById(device).checked = val;
+                    }
+                });
+            });
+        }
+
+        // เริ่มทำงานดึงข้อมูลเมื่อโหลดหน้าเว็บเสร็จ
+        window.onload = syncDataRealtime;
+    </script>
+</body>
+</html>
